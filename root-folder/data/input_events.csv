@@ -1,0 +1,13 @@
+event_id,id,user_id,userId,amount_cents,amount,currency,created_at,ts,source
+e001,,u1,,1050,,USD,2026-01-10T10:30:00Z,,web
+,id-002,,u2,,"12.00",EUR,,2026-01-10 08:10:00,partner
+e003,,u3,,,"1,200.40",GBP,,2026-01-11T01:20:00Z,mobile
+e004,,u4,,,"abc",USD,2026-01-11T10:00:00Z,,web
+e005,,,,2500,,USD,2026-01-11T11:00:00Z,,web
+e006,,u6,,150,,JPY,2026-01-12T09:00:00Z,,store
+e007,,u7,,500,,USD,not-a-date,,store
+,evt-008,u8,,900,,USD,2026-01-12T09:20:00Z,,
+e009,,u9,,," $42.42 ",USD,,2026-01-12T10:00:00Z,api
+e010,,u10,,333,9.99,EUR,2026-01-13T00:00:00Z,,api
+,,u11,,100,,USD,2026-01-13T10:00:00Z,,api
+e012,,u12,,1000,,USD,,2026-01-13,

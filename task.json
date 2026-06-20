@@ -1,0 +1,11 @@
+{
+  "state": "real",
+  "prompt": "Recover and harden the ETL job in `etl/pipeline.py` so it can process schema drift and bad rows from `data/input_events.csv`. Produce exactly these files: `normalized.csv`, `dead_letter.csv`, and `run_report.json`. Requirements: (1) map `event_id` from `event_id` or fallback `id`; (2) map `user_id` from `user_id` or fallback `userId`; (3) parse amount from `amount_cents` (preferred, in cents) or fallback `amount` (supports values like `\"$42.42\"` and `\"1,200.40\"`), then convert to USD using fixed rates `USD=1.0`, `EUR=1.1`, `GBP=1.25`; (4) parse event timestamp from `created_at` or fallback `ts`, output date as `YYYY-MM-DD`; (5) default empty source to `unknown`; (6) send invalid rows to dead-letter with reason in this priority order: `missing_event_id`, `missing_user_id`, `invalid_amount`, `unsupported_currency`, `invalid_timestamp`; (7) normalized output must be sorted by `event_id` ascending; (8) `run_report.json` must contain exact keys `input_rows`, `normalized_rows`, `dead_letter_rows`, `reasons`, `total_amount_usd` with deterministic values and 2-decimal rounding.",
+  "timeout": 900,
+  "output_files": [
+    "normalized.csv",
+    "dead_letter.csv",
+    "run_report.json"
+  ],
+  "success_check": "python validate_outputs.py"
+}
